@@ -86,4 +86,4 @@ sudo ONLYOFFICE_DIR=/opt/onlyoffice/desktopeditors bash onlyoffice-addons.sh
 
 ## Credits and license
 
-Licensed under **AGPL-3.0** (see `LICENSE`), the same licence as ONLYOFFICE's open-source code. ONLYOFFICE is a trademark of its owner; this project is independent and not affiliated with it.
+Licensed under **AGPL-3.0** (see `LICENSE`), the same license as ONLYOFFICE's open-source code. ONLYOFFICE is a trademark of its owner; this project is independent and not affiliated with it.
