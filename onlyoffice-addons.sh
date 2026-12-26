@@ -551,6 +551,9 @@ install_addon() {  # name js where
   done < <(pages_for "$3")
 }
 
+# Clean up an add-on that was dropped (page memory), in case an earlier version of this script installed it.
+remove_addon page page-memory.js doc
+
 REMOVE=0; [ "${1:-}" = "remove" ] && REMOVE=1
 for a in "${ADDONS[@]}"; do
   IFS='|' read -r name js where <<< "$a"
@@ -575,3 +578,5 @@ for a in "${ADDONS[@]}"; do
 done
 [ "${#HOME_PAGES[@]}" -gt 0 ] || echo "Note: the Home screen page was not found; the font was only changed in the editors."
 echo "Installed in ${#ALL_PAGES[@]} editors. Close ONLYOFFICE completely, then open it again."
+VER=$(flatpak info "$APP" 2>/dev/null | awk '/Version:/{print $2; exit}' || true)
+[ -n "${VER:-}" ] && echo "ONLYOFFICE version detected: $VER (these add-ons were developed on 10.0.0). If a feature misbehaves, note the version and report it."
