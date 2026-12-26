@@ -1,3 +1,5 @@
+*confirmed to work on version 10.0.5*
+
 # ONLYOFFICE Desktop Add-ons
 
 Small, optional add-ons for **ONLYOFFICE Desktop Editors** on Linux (Flatpak). They add a few Word-style conveniences without rebuilding or repackaging the app, and one command removes them again.
