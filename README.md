@@ -11,7 +11,7 @@ Small, optional add-ons for **ONLYOFFICE Desktop Editors** on Linux (Flatpak). T
 | **Mini toolbar** | A floating formatting bar appears when you select text: font, size, bold, italic, underline, highlight, font colour, lists, format painter. Follows the light or dark theme. | Document editor |
 | **Autoscroll** | Middle-click anywhere in the document to scroll by moving the mouse, like in a browser or Word. | Document editor |
 | **Find / Replace buttons** | Labelled **Find** and **Replace** buttons on the Home tab, in place of the small icon-only Replace and Select-all buttons. They do the same as Ctrl+F and Ctrl+H. | Document editor |
-| **Excel border presets** | Adds Excel's extra presets to the border dropdown, in Excel's order: Thick outside borders, then Bottom double border, Thick bottom border, Top and bottom border, Top and thick bottom border and Top and double bottom border (the usual total-row styles). Nothing already in the menu is changed. They use the border colour chosen in the same menu. | Spreadsheet editor |
+| **Excel-style border presets** | Adds Excel's look to the border dropdown, in Excel's order: Thick outside borders, then Bottom double border, Thick bottom border, Top and bottom border, Top and thick bottom border and Top and double bottom border (the usual total-row styles). Nothing already in the menu is changed. They use the border colour chosen in the same menu. | Spreadsheet editor |
 | **Ribbon wheel** | Scroll the mouse wheel over the ribbon's tab row to switch tabs. | All editors |
 | **Interface font** | Sets the interface font to Google Sans Flex. Sizes stay the same; your document text is not affected. | All editors and the Home screen |
 
