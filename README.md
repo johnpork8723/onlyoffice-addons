@@ -15,7 +15,42 @@ Small, optional add-ons for **ONLYOFFICE Desktop Editors** on Linux (Flatpak). T
 | **Ribbon wheel** | Scroll the mouse wheel over the ribbon's tab row to switch tabs. | All editors |
 | **Interface font** | Sets the interface font to Google Sans Flex. Sizes stay the same; your document text is not affected. | All editors and the Home screen |
 
-### Using them
+## Screenshots
+
+> The images below are renderings made by running the real add-on code on a stand-in page styled like the editor. Replace them with real screenshots of your own install whenever you like.
+
+### Floating mini toolbar
+Select text and a Word-style formatting bar appears next to it. It follows the light or dark theme.
+
+<p>
+  <img src="screenshots/mini-toolbar-light.png" alt="Mini toolbar on selected text, light theme" width="49%">
+  <img src="screenshots/mini-toolbar-dark.png" alt="Mini toolbar on selected text, dark theme" width="49%">
+</p>
+
+### Find and Replace on the Home tab
+Labelled buttons instead of the small Replace and Select-all icons.
+
+![Home tab with Find and Replace buttons](screenshots/find-replace-buttons.png)
+
+### Excel border presets (Spreadsheet editor)
+Thick outside borders and the total-row styles, in Excel's order.
+
+<p>
+  <img src="screenshots/border-menu-light.png" alt="Border menu with Excel presets, light theme" width="49%">
+  <img src="screenshots/border-menu-dark.png" alt="Border menu with Excel presets, dark theme" width="49%">
+</p>
+
+### Interface font
+Google Sans Flex across the ribbon, menus and panels. Sizes are unchanged and document text is not affected.
+
+![Ribbon using Google Sans Flex](screenshots/ui-font.png)
+
+### Middle-click autoscroll
+Middle-click and move the mouse; the anchor icon shows where autoscroll started.
+
+![Autoscroll anchor icon in the Document editor](screenshots/autoscroll.png)
+
+## Using the add-ons
 
 - **Mini toolbar:** appears after you select text by dragging, double-clicking or shift-clicking. It hides when you type, scroll or press Esc.
 - **Autoscroll:** middle-click to start, then move the mouse away from the anchor icon; the further you go, the faster it scrolls. Click again, press Esc or any key, or use the wheel to stop. You can also hold the middle button, drag, and release.
