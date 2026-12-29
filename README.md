@@ -1,10 +1,8 @@
-*confirmed to work on version 10.0.5*
-
 # ONLYOFFICE Desktop Add-ons
 
 Small, optional add-ons for **ONLYOFFICE Desktop Editors** on Linux (Flatpak). They add a few Word-style conveniences without rebuilding or repackaging the app, and one command removes them again.
 
-> Unofficial. Not made, endorsed or supported by ONLYOFFICE. All five add-ons are plain JavaScript injected into the app's own web pages.
+> Unofficial. Not made, endorsed or supported by ONLYOFFICE. All six add-ons are plain JavaScript injected into the app's own web pages.
 
 ## What you get
 
@@ -13,6 +11,7 @@ Small, optional add-ons for **ONLYOFFICE Desktop Editors** on Linux (Flatpak). T
 | **Mini toolbar** | A floating formatting bar appears when you select text: font, size, bold, italic, underline, highlight, font colour, lists, format painter. Follows the light or dark theme. | Document editor |
 | **Autoscroll** | Middle-click anywhere in the document to scroll by moving the mouse, like in a browser or Word. | Document editor |
 | **Find / Replace buttons** | Labelled **Find** and **Replace** buttons on the Home tab, in place of the small icon-only Replace and Select-all buttons. They do the same as Ctrl+F and Ctrl+H. | Document editor |
+| **Excel border presets** | Adds Excel's extra presets to the border dropdown, in Excel's order: Thick outside borders, then Bottom double border, Thick bottom border, Top and bottom border, Top and thick bottom border and Top and double bottom border (the usual total-row styles). Nothing already in the menu is changed. They use the border colour chosen in the same menu. | Spreadsheet editor |
 | **Ribbon wheel** | Scroll the mouse wheel over the ribbon's tab row to switch tabs. | All editors |
 | **Interface font** | Sets the interface font to Google Sans Flex. Sizes stay the same; your document text is not affected. | All editors and the Home screen |
 
@@ -47,7 +46,7 @@ To leave some add-ons out, list their names in `SKIP`:
 sudo SKIP="font autoscroll" bash onlyoffice-addons.sh
 ```
 
-Names: `toolbar`, `autoscroll`, `find`, `ribbon`, `font`. A skipped add-on is also removed if it was installed before.
+Names: `toolbar`, `autoscroll`, `find`, `border`, `ribbon`, `font`. A skipped add-on is also removed if it was installed before.
 
 ## Remove
 
@@ -75,7 +74,7 @@ sudo ONLYOFFICE_DIR=/opt/onlyoffice/desktopeditors bash onlyoffice-addons.sh
 
 - Only the web part of the app can be changed. The window frame, the document tab strip, native dialogs (such as "save changes?"), fullscreen and Wayland behaviour are native and cannot be changed by a script.
 - The mini toolbar and the Find / Replace labels are English only.
-- The mini toolbar, autoscroll and Find / Replace buttons are Document editor only.
+- The mini toolbar, autoscroll and Find / Replace buttons are Document editor only; the border item is Spreadsheet editor only.
 - The editor's engine keeps one text selection, so Ctrl+click multi-selection of separate words cannot be added this way.
 - The Find / Replace label text and the font name can be changed by editing the `.js` files the script writes (or the script itself before running it).
 
@@ -88,4 +87,4 @@ sudo ONLYOFFICE_DIR=/opt/onlyoffice/desktopeditors bash onlyoffice-addons.sh
 
 ## Credits and license
 
-Licensed under **AGPL-3.0** (see `LICENSE`), the same license as ONLYOFFICE's open-source code. ONLYOFFICE is a trademark of its owner; this project is independent and not affiliated with it.
+Licensed under **AGPL-3.0** (see `LICENSE`), the same licence as ONLYOFFICE's open-source code. ONLYOFFICE is a trademark of its owner; this project is independent and not affiliated with it.
