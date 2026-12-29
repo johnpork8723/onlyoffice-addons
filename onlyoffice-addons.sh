@@ -3,6 +3,7 @@
 #   toolbar     floating mini toolbar on text selection (Document editor)
 #   autoscroll  middle-click autoscroll (Document editor)
 #   find        labelled "Find" and "Replace" buttons on the Home tab (Document editor)
+#   border      Excel's extra border presets (thick outside, double bottom, top and double bottom...) in the Spreadsheet editor
 #   ribbon      switch ribbon tabs with the mouse wheel (all editors)
 #   font        Google Sans Flex interface font (all editors and the Home screen)
 # Unofficial; not made or endorsed by ONLYOFFICE. License: AGPL-3.0 (see LICENSE).
@@ -16,12 +17,13 @@ SKIP="${SKIP:-}"
 
 ROOT="${ONLYOFFICE_DIR:-$(flatpak info --show-location "$APP")}"
 mapfile -t DOC_PAGES < <(find "$ROOT" -type f -path '*/web-apps/apps/documenteditor/main/index.html')
+mapfile -t SHEET_PAGES < <(find "$ROOT" -type f -path '*/web-apps/apps/spreadsheeteditor/main/index.html')
 mapfile -t ALL_PAGES < <(find "$ROOT" -type f -path '*/web-apps/apps/*editor/main/index.html')
 mapfile -t HOME_PAGES < <(find "$ROOT" -type f -path '*/desktopeditors/index.html' -not -path '*/editors/*')
 [ "${#ALL_PAGES[@]}" -gt 0 ] || { echo "Could not find the editors inside $ROOT. Nothing was changed."; exit 1; }
 
-# name | JS file | where (doc = Document editor, all = every editor, home = also the Home screen)
-ADDONS=("toolbar|mini-toolbar.js|doc" "autoscroll|autoscroll.js|doc" "find|find-replace.js|doc" "ribbon|ribbon-wheel.js|all" "font|ui-font.js|home")
+# name | JS file | where (doc = Document editor, sheet = Spreadsheet editor, all = every editor, home = also the Home screen)
+ADDONS=("toolbar|mini-toolbar.js|doc" "autoscroll|autoscroll.js|doc" "find|find-replace.js|doc" "border|border-menu.js|sheet" "ribbon|ribbon-wheel.js|all" "font|ui-font.js|home")
 
 # Write a new file and swap it in, so Flatpak's stored original is never edited in place.
 replace_with() { cp -p "$1" "$1.new"; cat > "$1.new"; mv -f "$1.new" "$1"; }
@@ -32,6 +34,7 @@ strip() { local re; re=$(tag_re "$2"); grep -q "$re" "$1" && sed "s#$re##g" "$1"
 pages_for() {
   case "$1" in
     doc)  printf '%s\n' "${DOC_PAGES[@]}" ;;
+    sheet) printf '%s\n' "${SHEET_PAGES[@]}" ;;
     all)  printf '%s\n' "${ALL_PAGES[@]}" ;;
     home) printf '%s\n' "${ALL_PAGES[@]}" "${HOME_PAGES[@]}" ;;
   esac
@@ -484,6 +487,107 @@ js_find() { cat <<'JS_FIND'
   })();
 })();
 JS_FIND
+}
+
+js_border() { cat <<'JS_BORDER'
+(function () {
+  'use strict';
+  // Adds Excel's extra border presets to the Spreadsheet editor's border menu, in Excel's order:
+  //   after "Outside borders":  Thick outside borders
+  //   after "Inside borders":   Bottom double / Thick bottom / Top and bottom /
+  //                             Top and thick bottom / Top and double bottom
+  // Nothing that is already in the menu is changed or removed. Lines use the border colour
+  // chosen in the same menu; "thin" parts are always thin, like in Excel.
+  var DONE = false;
+
+  var G = '<g opacity=".5" stroke-dasharray="1 1.5" stroke-width="1"><rect x="3.5" y="3.5" width="13" height="11"/><path d="M10 3.5v11M3.5 9h13"/></g>';
+  function line(y, w) { return '<path d="M3 ' + y + 'h14" stroke-width="' + w + '"/>'; }
+  function svg(inner) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><g fill="none" stroke="#000">' + G + inner + '</g></svg>';
+  }
+  var ICON = {
+    thickOuter:     svg('<rect x="3.5" y="3.5" width="13" height="11" stroke-width="2.2"/>'),
+    bottomDouble:   svg(line(14.5, 1.1) + line(16.5, 1.1)),
+    thickBottom:    svg(line(15, 2.4)),
+    topBottom:      svg(line(3.5, 1.2) + line(14.5, 1.2)),
+    topThickBottom: svg(line(3.5, 1.2) + line(15, 2.4)),
+    topDoubleBottom:svg(line(3.5, 1.2) + line(14.5, 1.1) + line(16.5, 1.1))
+  };
+  // Which edges get which line style (T = thin, K = thick, D = double).
+  var SPEC = {
+    thickOuter:      { caption: 'Thick outside borders',      top: 'K', bottom: 'K', left: 'K', right: 'K' },
+    bottomDouble:    { caption: 'Bottom double border',       bottom: 'D' },
+    thickBottom:     { caption: 'Thick bottom border',        bottom: 'K' },
+    topBottom:       { caption: 'Top and bottom border',      top: 'T', bottom: 'T' },
+    topThickBottom:  { caption: 'Top and thick bottom border',top: 'T', bottom: 'K' },
+    topDoubleBottom: { caption: 'Top and double bottom border',top: 'T', bottom: 'D' }
+  };
+  var PLAN = [
+    { after: 'outer', items: ['thickOuter'] },
+    { after: 'inner', items: ['--', 'bottomDouble', 'thickBottom', 'topBottom', 'topThickBottom', 'topDoubleBottom'] }
+  ];
+  var PREFIX = 'oo-bd:';
+
+  // Icons are masks filled with the theme's own icon colour, so light and dark themes
+  // (and switching between them) need no extra code.
+  var css = '.menu-item-icon.oo-bd-ico{background:var(--icon-normal,var(--text-normal,#444)) !important;' +
+    '-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:20px 20px;mask-size:20px 20px}';
+  Object.keys(ICON).forEach(function (k) {
+    var u = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(ICON[k]) + '")';
+    css += '.menu-item-icon.oo-bd-' + k + '{-webkit-mask-image:' + u + ';mask-image:' + u + '}';
+  });
+  var st = document.createElement('style');
+  st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+
+  function apply(key, tb, api) {
+    var S = Asc.c_oAscBorderStyles, O = Asc.c_oAscBorderOptions, sp = SPEC[key];
+    var style = { T: S.Thin, K: S.Thick, D: S.Double };
+    var c = tb.btnBorders && tb.btnBorders.options.borderscolor, b = [];
+    ['top', 'bottom', 'left', 'right'].forEach(function (edge) {
+      if (sp[edge]) b[O[edge.charAt(0).toUpperCase() + edge.slice(1)]] = new Asc.asc_CBorder(style[sp[edge]], c);
+    });
+    api.asc_setCellBorders(b);
+    Common.NotificationCenter.trigger('edit:complete', tb);
+  }
+
+  function indexOfBorder(menu, id) {
+    for (var i = 0; i < menu.items.length; i++) {
+      var o = menu.items[i].options;
+      if (o && o.borderId === id) return i;
+    }
+    return -1;
+  }
+
+  function attach() {
+    try {
+      var ctl = window.SSE && window.SSE.getController('Toolbar');
+      var tb = ctl && ctl.toolbar, menu = tb && tb.btnBorders && tb.btnBorders.menu;
+      if (menu && menu.items && menu.items.length && ctl.api && window.Asc && Asc.asc_CBorder &&
+          Asc.c_oAscBorderStyles && Asc.c_oAscBorderStyles.Double !== undefined && Asc.c_oAscBorderStyles.Thick !== undefined) {
+        if (DONE) return;
+        DONE = true;
+        PLAN.forEach(function (g) {
+          var at = indexOfBorder(menu, g.after);
+          if (at < 0) return;                               // anchor not found: leave the menu alone
+          at++;
+          g.items.forEach(function (k) {
+            if (k === '--') menu.insertItem(at++, { caption: '--' });
+            else menu.insertItem(at++, { caption: SPEC[k].caption, iconCls: 'oo-bd-ico oo-bd-' + k, value: PREFIX + k });
+          });
+        });
+        menu.on('item:click', function (m, item) {
+          var v = item && (item.value || (item.options && item.options.value));
+          if (typeof v === 'string' && v.indexOf(PREFIX) === 0 && SPEC[v.slice(PREFIX.length)]) apply(v.slice(PREFIX.length), tb, ctl.api);
+        });
+        return;
+      }
+    } catch (e) {}
+    setTimeout(attach, 500);
+  }
+  attach();
+})();
+JS_BORDER
 }
 
 js_ribbon() { cat <<'JS_RIBBON'
